@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hồ Hùng — Trang Cá Nhân</title>
+  <meta name="description" content="Trang cá nhân GitHub của Nguyễn Hồ Hùng — GMP, Kaizen, ứng dụng AI và chia sẻ giá trị sống Chân – Thiện – Mỹ." />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #5f6762;
+      --accent: #2c6e49;
+      --accent-soft: #e6f2ec;
+      --border: #e5e1d8;
+      --shadow: 0 12px 32px rgba(31, 36, 33, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, #e9f3ed 0%, transparent 40%),
+        radial-gradient(circle at 88% 8%, #f8efe0 0%, transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 32px 16px 56px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2c6e49, #4c956c);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 24px rgba(44, 110, 73, 0.24);
+    }
+
+    .hero-content h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .tagline {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 18px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(44, 110, 73, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .project-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-item {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .project-item strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .project-item span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .badge {
+      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .quote {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 15px;
+      padding: 8px 16px 0;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 22px;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="avatar" aria-label="Nguyễn Hồ Hùng">HH</div>
+      <div class="hero-content">
+        <h1>Nguyễn Hồ Hùng</h1>
+        <p class="tagline">Chân – Thiện – Mỹ · Kaizen · Ứng dụng AI thực tiễn</p>
+        <p class="bio">
+          Chào mừng bạn ghé thăm trang cá nhân của mình trên GitHub. Nơi lưu giữ các bài giảng tương tác,
+          công cụ hỗ trợ công việc và những câu chuyện bình an trong cuộc sống.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.facebook.com/hung.nguyenho.5" target="_blank" rel="noopener noreferrer">
+            Kết nối Facebook
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/HungNguyenHo" target="_blank" rel="noopener noreferrer">
+            Xem GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Lĩnh vực chính">
+      <article class="card">
+        <span class="card-icon">⚙️</span>
+        <h2>GMP &amp; Kaizen</h2>
+        <p>Tối ưu quy trình sản xuất dược phẩm, chuẩn hóa tài liệu và cải tiến liên tục mỗi ngày.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon">🤖</span>
+        <h2>AI &amp; Bài giảng HTML</h2>
+        <p>Ứng dụng công nghệ AI để xây dựng bài giảng trực quan, công cụ tự động và tiết kiệm thời gian.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon">🌿</span>
+        <h2>Ký Ức &amp; Tâm An</h2>
+        <p>Chia sẻ video ngắn, lời nhắc bình an về gia đình, ký ức tuổi thơ và lối sống tỉnh thức.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Điểm nhấn &amp; Dự án</h2>
+      <div class="project-list">
+        <div class="project-item">
+          <div>
+            <strong>Chuỗi nội dung Ký Ức Tuổi Thơ</strong>
+            <span>Lưu giữ những khoảnh khắc mộc mạc, gần gũi và ấm áp trên Facebook Reels.</span>
+          </div>
+          <span class="badge">Nội dung số</span>
+        </div>
+        <div class="project-item">
+          <div>
+            <strong>Chuỗi nội dung Phật Pháp / Tâm An</strong>
+            <span>Những thông điệp ngắn gọn giúp lắng lòng, buông nhẹ lo âu và sống an yên.</span>
+          </div>
+          <span class="badge">Chia sẻ</span>
+        </div>
+        <div class="project-item">
+          <div>
+            <strong>Thư viện bài giảng &amp; Công cụ HTML</strong>
+            <span>Các sản phẩm học tập tương tác và tiện ích nhỏ đang được cập nhật lên GitHub.</span>
+          </div>
+          <span class="badge">Sắp ra mắt</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="quote">
+      “Học hỏi mỗi ngày, sống chậm lại một chút, làm tốt hơn ngày hôm qua.”
+    </p>
+  </main>
+</body>
+</html>
