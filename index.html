@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn Hồ Hùng — Trang Cá Nhân &amp; Kho Video</title>
-  <meta name="description" content="Trang cá nhân GitHub của Nguyễn Hồ Hùng (HungNguyenHo) — GMP, Kaizen, ứng dụng AI và kho 66 video Ký Ức Tuổi Thơ, Phim Phật Pháp & Video Truyền Động Lực." />
+  <title>Nguyễn Hồ Hùng — Trang Cá Nhân, Kho Video &amp; Ứng Dụng KC2027</title>
+  <meta name="description" content="Trang cá nhân GitHub của Nguyễn Hồ Hùng (HungNguyenHo) — Kho 66 video Google Drive & bản Fork 20 ứng dụng KTCS xAI (kc2027.life) của Thầy Tuấn Tử Tế Từ Tâm." />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -16,6 +16,10 @@
       --accent-soft: #e6f2ec;
       --warm: #b5651d;
       --warm-soft: #fdf0e1;
+      --blue: #2f55b8;
+      --blue-soft: #e8eefc;
+      --purple: #6b46c1;
+      --purple-soft: #f0ebfa;
       --border: #e5e1d8;
       --shadow: 0 12px 32px rgba(31, 36, 33, 0.06);
     }
@@ -39,7 +43,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -122,6 +126,11 @@
       background: var(--accent-dark);
     }
 
+    .btn-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
     .btn-secondary {
       background: var(--accent-soft);
       color: var(--accent);
@@ -129,7 +138,7 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -138,7 +147,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 18px 14px;
       text-align: center;
       box-shadow: var(--shadow);
     }
@@ -150,10 +159,112 @@
       line-height: 1.2;
     }
 
+    .stat-num.purple { color: var(--purple); }
+    .stat-num.warm { color: var(--warm); }
+    .stat-num.blue { color: var(--blue); }
+
     .stat-label {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       margin-top: 4px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 21px;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .lego-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .lego-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .lego-box strong {
+      display: block;
+      color: var(--purple);
+      margin-bottom: 2px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .app-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .app-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-1px);
+    }
+
+    .app-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .app-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .app-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--purple);
     }
 
     .grid {
@@ -185,18 +296,18 @@
     }
 
     .badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+      white-space: nowrap;
     }
 
-    .badge-warm {
-      background: var(--warm-soft);
-      color: var(--warm);
-    }
+    .badge-warm { background: var(--warm-soft); color: var(--warm); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
 
     .card h2 {
       font-size: 17px;
@@ -224,41 +335,19 @@
       text-decoration: underline;
     }
 
-    .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .section-header h2 {
-      font-size: 21px;
-    }
-
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tab-btn {
       border: 1px solid var(--border);
       background: #faf9f6;
       color: var(--text);
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 600;
@@ -274,7 +363,7 @@
 
     .search-input {
       flex: 1;
-      min-width: 210px;
+      min-width: 200px;
       padding: 9px 14px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -335,20 +424,9 @@
       border-radius: 999px;
     }
 
-    .tag-childhood {
-      background: var(--warm-soft);
-      color: var(--warm);
-    }
-
-    .tag-dharma {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .tag-motivation {
-      background: #e8eefc;
-      color: #2f55b8;
-    }
+    .tag-childhood { background: var(--warm-soft); color: var(--warm); }
+    .tag-dharma { background: var(--accent-soft); color: var(--accent); }
+    .tag-motivation { background: var(--blue-soft); color: var(--blue); }
 
     .empty-msg {
       grid-column: 1 / -1;
@@ -403,6 +481,8 @@
 
       .stats,
       .grid,
+      .lego-bar,
+      .app-grid,
       .about-grid,
       .video-list {
         grid-template-columns: 1fr;
@@ -416,22 +496,28 @@
       <div class="avatar" aria-label="Nguyễn Hồ Hùng">HH</div>
       <div class="hero-content">
         <h1>Nguyễn Hồ Hùng</h1>
-        <p class="tagline">Chân – Thiện – Mỹ · GMP &amp; Kaizen · Kho Lưu Trữ Video</p>
+        <p class="tagline">Học viên KTCS xAI · Chân – Thiện – Mỹ · GMP &amp; Kaizen</p>
         <p class="bio">
-          Trang cá nhân và thư viện video trực tuyến của <strong>HungNguyenHo</strong> — nơi lưu giữ
-          những câu chuyện Ký Ức Tuổi Thơ mộc mạc, thông điệp Phật Pháp / Tâm An và các sản phẩm ứng dụng AI.
+          Trang cá nhân và kho di sản số của <strong>HungNguyenHo</strong> — kết nối trực tiếp
+          bản Fork <strong>kc2027.life</strong> (Thầy Tuấn Tử Tế Từ Tâm) cùng <strong>66 video</strong>
+          Ký Ức Tuổi Thơ, Phim Phật Pháp &amp; Video Truyền Động Lực.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="#kho-video">Xem kho video</a>
+          <a class="btn btn-primary" href="#ung-dung-kc2027">Kho Ứng Dụng KC2027</a>
+          <a class="btn btn-purple" href="https://github.com/HungNguyenHo/kc2027.life" target="_blank" rel="noopener noreferrer">Fork KC2027.life</a>
+          <a class="btn btn-secondary" href="#kho-video">Kho 66 Video</a>
           <a class="btn btn-secondary" href="https://www.facebook.com/hung.nguyenho.5" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a class="btn btn-secondary" href="https://github.com/HungNguyenHo" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </header>
 
-    <section class="stats" aria-label="Thống kê kho video">
+    <section class="stats" aria-label="Thống kê tổng quan">
       <div class="stat-card">
-        <div class="stat-num">29</div>
+        <div class="stat-num purple">14</div>
+        <div class="stat-label">Ứng dụng Public KC2027</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num warm">29</div>
         <div class="stat-label">Video Ký ức tuổi thơ</div>
       </div>
       <div class="stat-card">
@@ -439,8 +525,165 @@
         <div class="stat-label">Video Phim Phật Pháp</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">8</div>
+        <div class="stat-num blue">8</div>
         <div class="stat-label">Video truyền động lực</div>
+      </div>
+    </section>
+
+    <section class="section" id="ung-dung-kc2027">
+      <div class="section-header">
+        <h2>🏛️ Kho Ứng Dụng KC2027.life (Di Sản Thầy Tuấn Tử Tế)</h2>
+        <div class="actions">
+          <a class="btn btn-purple" href="https://github.com/HungNguyenHo/kc2027.life" target="_blank" rel="noopener noreferrer">Mở Fork Cá Nhân ↗</a>
+          <a class="btn btn-secondary" href="https://kc2027.life/" target="_blank" rel="noopener noreferrer">Siêu Thị Gốc ↗</a>
+        </div>
+      </div>
+      <p class="section-desc">
+        Đã nhân bản (Fork) nguyên vẹn về tài khoản <strong>HungNguyenHo/kc2027.life</strong> theo chuẩn
+        <strong>Kiến trúc 3 Ngăn Lego &amp; Bảo mật 3 lớp</strong> — chạy mượt Windows CPU-only, không lưu mật khẩu Chrome hay API key lên Git.
+      </p>
+
+      <div class="lego-bar">
+        <div class="lego-box">
+          <strong>01_LOI_CHUAN/</strong>
+          Giữ nguyên bộ lõi chuẩn, quy tắc <code>AGENTS.md</code> &amp; skills dùng chung (chỉ đọc).
+        </div>
+        <div class="lego-box">
+          <strong>02_KHO_UNG_DUNG/</strong>
+          20 hộp ứng dụng độc lập, tách riêng <code>core/</code> và phần tùy biến <code>custom/</code>.
+        </div>
+        <div class="lego-box">
+          <strong>03_SANG_TAO_CUA_TOI/</strong>
+          Vườn ươm riêng &amp; khóa bí mật trong <code>KTCS_BI_MAT_CA_NHAN/</code> (ngoài Git).
+        </div>
+      </div>
+
+      <div class="app-grid">
+        <a class="app-card" href="https://kc2027.life/cam-nang-bat-dau.html" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">📘 Cẩm Nang 6 Trang Lộc Bắt Đầu Từ Số 0</span>
+            <span class="badge badge-purple">WEB</span>
+          </div>
+          <span class="app-desc">Từ bỡ ngỡ sợ công nghệ sang làm chủ AI trong 15 phút.</span>
+          <span class="app-meta">Mở nhanh trên web ↗</span>
+        </a>
+
+        <a class="app-card" href="https://kc2027.life/02_KHO_UNG_DUNG/20-ktcs-hub-6-tinh-hoa-v02/core/KTCS_Hub_6_Ung_Dung.html" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🌟 KTCS Hub 6 Tinh Hoa Toàn Cầu V02</span>
+            <span class="badge badge-purple">HUB</span>
+          </div>
+          <span class="app-desc">Một bảng điều khiển duy nhất quản lý trọn bộ 6 ứng dụng tinh hoa toàn cầu.</span>
+          <span class="app-meta">Mở Hub 1 chạm ↗</span>
+        </a>
+
+        <a class="app-card" href="https://kc2027.life/02_KHO_UNG_DUNG/02-bai-giang-html-4d-ktcs/KTCS_ENGINE_V10_LOCKED/template_index.html" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🎓 Khuôn Bài Giảng HTML 4D Studio</span>
+            <span class="badge badge-purple">WEB</span>
+          </div>
+          <span class="app-desc">Biến slide khô khan thành sân khấu giảng dạy 4D sống động.</span>
+          <span class="app-meta">Mở mẫu bài giảng ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/03-soan-bai-giang-pho-thong" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🧑‍🏫 Bộ Soạn Bài Giảng Phổ Thông 1 Chạm</span>
+            <span class="badge">PC / WEB</span>
+          </div>
+          <span class="app-desc">Xuất bài giảng HTML hoàn chỉnh chỉ trong vài phút.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/17-excalidraw-studio-v02" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🎨 Excalidraw Studio V02</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">Bảng vẽ sơ đồ tư duy &amp; demo trực quan trên Zoom trong 60 giây.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/16-memos-pro-v02" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">📝 Memos Pro V02 — Sổ Tay Biết Ơn</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">Sổ tay nhật ký biết ơn &amp; tri thức riêng tư (cổng 8103), tìm lại 1 giây.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://kc2027.life/02_KHO_UNG_DUNG/05-nhat-ky-vrace-than-tam-tri/nhat_ky_vrace.html" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🏃 Nhật Ký Chạy Bộ Sáng Vrace</span>
+            <span class="badge badge-purple">WEB</span>
+          </div>
+          <span class="app-desc">Giữ kỷ luật rèn luyện Thân – Tâm – Trí mỗi sáng.</span>
+          <span class="app-meta">Mở nhật ký ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/19-open-habit-tracker-v02" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">✅ OpenHabitTracker Pro V02</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">Theo dõi chuỗi thói quen đọc sách, chạy bộ và sống tỉnh thức.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/13-xuong-phim-ai-tron-goi-v700-pro" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🎥 Xưởng Phim AI Trọn Gói V700 Pro</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">1 lệnh ra phim trọn vẹn kịch bản, cảnh quay, nhạc, thuyết minh &amp; phụ đề.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/18-lossless-cut-studio-v02" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🎬 LosslessCut Studio V02</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">Cắt ghép video giữ nét 100% chỉ trong 3 giây (CPU-only).</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/15-actual-budget-pro-v02" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">💰 Actual Budget Pro V02 (5 Hũ)</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">Quản lý 5 Hũ tài chính gia đình an toàn ngay trên máy.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/14-stirling-pdf-pro-v02" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">📄 Stirling-PDF Pro V02 (36 Công Cụ)</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">Gộp, tách, nén và xử lý PDF cục bộ tại máy 100% không lo lộ dữ liệu.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
+
+        <a class="app-card" href="https://kc2027.life/02_KHO_UNG_DUNG/04-website-ca-nhan-di-san/website_di_san_mau.html" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🌐 Website Cá Nhân &amp; Di Sản</span>
+            <span class="badge badge-purple">WEB</span>
+          </div>
+          <span class="app-desc">Khởi tạo website HTTPS xanh mang tên riêng làm di sản số lâu dài.</span>
+          <span class="app-meta">Xem mẫu ↗</span>
+        </a>
+
+        <a class="app-card" href="https://github.com/HungNguyenHo/kc2027.life/tree/main/02_KHO_UNG_DUNG/06-mo-chrome-cdp-9230-sach" target="_blank" rel="noopener noreferrer">
+          <div class="app-top">
+            <span class="app-title">🛡️ Chrome CDP 9230 Sạch &amp; An Toàn</span>
+            <span class="badge">PC</span>
+          </div>
+          <span class="app-desc">Tách biệt hoàn toàn cổng tự động, không chạm dữ liệu Chrome cá nhân.</span>
+          <span class="app-meta">Xem trong Fork ↗</span>
+        </a>
       </div>
     </section>
 
@@ -472,7 +715,7 @@
       <article class="card">
         <div class="card-top">
           <span class="card-icon">🔥</span>
-          <span class="badge" style="background: #e8eefc; color: #2f55b8;">Được chia sẻ · 8 video</span>
+          <span class="badge badge-blue">Được chia sẻ · 8 video</span>
         </div>
         <h2>Video truyền động lực</h2>
         <p>Những bài học kinh doanh &amp; cuộc sống sâu sắc qua câu chuyện Kodak, Nokia, Yahoo, Konica và Sen Xanh Vẫn Nở.</p>
@@ -484,7 +727,7 @@
 
     <section class="section" id="kho-video">
       <div class="section-header">
-        <h2>Danh mục video (66 video)</h2>
+        <h2>🎬 Danh mục video (66 video)</h2>
         <span id="resultCount" style="font-size: 13.5px; color: var(--muted);">Hiển thị 66 video</span>
       </div>
 
