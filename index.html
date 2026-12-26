@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nguyễn Hồ Hùng — Trang Cá Nhân &amp; Kho Video</title>
-  <meta name="description" content="Trang cá nhân GitHub của Nguyễn Hồ Hùng (HungNguyenHo) — GMP, Kaizen, ứng dụng AI và kho 58+ video Ký Ức Tuổi Thơ & Phim Phật Pháp." />
+  <meta name="description" content="Trang cá nhân GitHub của Nguyễn Hồ Hùng (HungNguyenHo) — GMP, Kaizen, ứng dụng AI và kho 66 video Ký Ức Tuổi Thơ, Phim Phật Pháp & Video Truyền Động Lực." />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -345,6 +345,11 @@
       color: var(--accent);
     }
 
+    .tag-motivation {
+      background: #e8eefc;
+      color: #2f55b8;
+    }
+
     .empty-msg {
       grid-column: 1 / -1;
       text-align: center;
@@ -434,8 +439,8 @@
         <div class="stat-label">Video Phim Phật Pháp</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Thư mục lưu trữ Google Drive</div>
+        <div class="stat-num">8</div>
+        <div class="stat-label">Video truyền động lực</div>
       </div>
     </section>
 
@@ -466,11 +471,11 @@
 
       <article class="card">
         <div class="card-top">
-          <span class="card-icon">📁</span>
-          <span class="badge badge-warm">Cần quyền xem</span>
+          <span class="card-icon">🔥</span>
+          <span class="badge" style="background: #e8eefc; color: #2f55b8;">Được chia sẻ · 8 video</span>
         </div>
-        <h2>Kho lưu trữ thứ 3</h2>
-        <p>Thư mục Google Drive hiện đang đặt chế độ riêng tư. Mở chia sẻ công khai để hiển thị danh sách video tại đây.</p>
+        <h2>Video truyền động lực</h2>
+        <p>Những bài học kinh doanh &amp; cuộc sống sâu sắc qua câu chuyện Kodak, Nokia, Yahoo, Konica và Sen Xanh Vẫn Nở.</p>
         <a class="card-link" href="https://drive.google.com/drive/folders/1aoWerbiAdJhHP3FpYJaXNoaJCkDmXkmZ" target="_blank" rel="noopener noreferrer">
           Mở thư mục Drive →
         </a>
@@ -479,15 +484,16 @@
 
     <section class="section" id="kho-video">
       <div class="section-header">
-        <h2>Danh mục video (58 video)</h2>
-        <span id="resultCount" style="font-size: 13.5px; color: var(--muted);">Hiển thị 58 video</span>
+        <h2>Danh mục video (66 video)</h2>
+        <span id="resultCount" style="font-size: 13.5px; color: var(--muted);">Hiển thị 66 video</span>
       </div>
 
       <div class="controls">
-        <button class="tab-btn active" type="button" data-filter="all">Tất cả (58)</button>
+        <button class="tab-btn active" type="button" data-filter="all">Tất cả (66)</button>
         <button class="tab-btn" type="button" data-filter="childhood">Ký ức tuổi thơ (29)</button>
         <button class="tab-btn" type="button" data-filter="dharma">Phim Phật Pháp (29)</button>
-        <input id="searchInput" class="search-input" type="search" placeholder="Tìm tên video (ví dụ: đèn dầu, hoa sen, ngoại)..." />
+        <button class="tab-btn" type="button" data-filter="motivation">Truyền động lực (8)</button>
+        <input id="searchInput" class="search-input" type="search" placeholder="Tìm tên video (ví dụ: đèn dầu, hoa sen, Nokia)..." />
       </div>
 
       <div class="video-list" id="videoList"></div>
@@ -519,6 +525,7 @@
   <script>
     const DRIVE_CHILDHOOD = "https://drive.google.com/drive/folders/1j8SnLZ9k_IJ2yaikc9XFryd5WHuRQfPN";
     const DRIVE_DHARMA = "https://drive.google.com/drive/folders/1ENUo57dxdy00DQN4KORqBbq-HoMXdmkJ";
+    const DRIVE_MOTIVATION = "https://drive.google.com/drive/folders/1aoWerbiAdJhHP3FpYJaXNoaJCkDmXkmZ";
 
     const videos = [
       // Ký ức tuổi thơ (29)
@@ -581,7 +588,17 @@
       { title: "Quý điều đang có", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
       { title: "Tĩnh tâm (Mẫu 9)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
       { title: "Tổng hợp Phật Pháp (8 video)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
-      { title: "Về nhà để việc ở cửa (Hoa sen)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA }
+      { title: "Về nhà để việc ở cửa (Hoa sen)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+
+      // Video truyền động lực (8)
+      { title: "Đừng ngủ quên trên chiến thắng (Bộ phim hoàn chỉnh)", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION },
+      { title: "Kodak – Đừng ngủ quên trên chiến thắng", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION },
+      { title: "Nokia – Cho mình giỏi là đang đi lùi", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION },
+      { title: "Yahoo – Cơ hội không đợi người do dự", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION },
+      { title: "Konica – Biết buông để còn đi tiếp", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION },
+      { title: "Phần kết – Video tóm tắt", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION },
+      { title: "Sen Xanh Vẫn Nở (Bản v16)", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION },
+      { title: "Sen Xanh Vẫn Nở (Bản v18)", ep: "Truyền động lực", cat: "motivation", url: DRIVE_MOTIVATION }
     ];
 
     let activeFilter = "all";
@@ -606,8 +623,8 @@
       }
 
       videoListEl.innerHTML = filtered.map((v) => {
-        const tagClass = v.cat === "childhood" ? "tag-childhood" : "tag-dharma";
-        const tagText = v.cat === "childhood" ? v.ep : "Phật Pháp";
+        const tagClass = v.cat === "childhood" ? "tag-childhood" : v.cat === "dharma" ? "tag-dharma" : "tag-motivation";
+        const tagText = v.cat === "childhood" ? v.ep : v.cat === "dharma" ? "Phật Pháp" : "Động lực";
         return `
           <a class="video-item" href="${v.url}" target="_blank" rel="noopener noreferrer">
             <div>
