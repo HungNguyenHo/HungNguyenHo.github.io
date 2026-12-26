@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn Hồ Hùng — Trang Cá Nhân</title>
-  <meta name="description" content="Trang cá nhân GitHub của Nguyễn Hồ Hùng — GMP, Kaizen, ứng dụng AI và chia sẻ giá trị sống Chân – Thiện – Mỹ." />
+  <title>Nguyễn Hồ Hùng — Trang Cá Nhân &amp; Kho Video</title>
+  <meta name="description" content="Trang cá nhân GitHub của Nguyễn Hồ Hùng (HungNguyenHo) — GMP, Kaizen, ứng dụng AI và kho 58+ video Ký Ức Tuổi Thơ & Phim Phật Pháp." />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -12,7 +12,10 @@
       --text: #1f2421;
       --muted: #5f6762;
       --accent: #2c6e49;
+      --accent-dark: #215437;
       --accent-soft: #e6f2ec;
+      --warm: #b5651d;
+      --warm-soft: #fdf0e1;
       --border: #e5e1d8;
       --shadow: 0 12px 32px rgba(31, 36, 33, 0.06);
     }
@@ -26,17 +29,17 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, #e9f3ed 0%, transparent 40%),
-        radial-gradient(circle at 88% 8%, #f8efe0 0%, transparent 38%),
+        radial-gradient(circle at 12% 8%, #e9f3ed 0%, transparent 38%),
+        radial-gradient(circle at 88% 6%, #f8efe0 0%, transparent 36%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
-      padding: 32px 16px 56px;
+      padding: 28px 16px 64px;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -44,12 +47,12 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 40px 36px;
+      padding: 36px 34px;
       box-shadow: var(--shadow);
       display: flex;
-      gap: 28px;
+      gap: 26px;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .avatar {
@@ -72,14 +75,13 @@
       font-size: 30px;
       line-height: 1.25;
       margin-bottom: 6px;
-      color: var(--text);
     }
 
     .tagline {
       color: var(--accent);
       font-weight: 600;
       font-size: 15px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .bio {
@@ -97,13 +99,13 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 10px 18px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
       font-size: 14px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .btn:hover {
@@ -113,7 +115,11 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(44, 110, 73, 0.22);
+      box-shadow: 0 6px 16px rgba(44, 110, 73, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
     }
 
     .btn-secondary {
@@ -121,89 +127,254 @@
       color: var(--accent);
     }
 
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px 22px;
+      padding: 22px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .card-icon {
       font-size: 26px;
-      margin-bottom: 10px;
-      display: inline-block;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-warm {
+      background: var(--warm-soft);
+      color: var(--warm);
     }
 
     .card h2 {
       font-size: 17px;
-      margin-bottom: 8px;
       color: var(--text);
     }
 
     .card p {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--muted);
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 4px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
     }
 
     .section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 32px;
+      border-radius: 22px;
+      padding: 26px 28px;
       box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .section h2 {
-      font-size: 20px;
-      margin-bottom: 16px;
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 21px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #faf9f6;
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 14px;
+      outline: none;
+      background: #faf9f6;
       color: var(--text);
     }
 
-    .project-list {
-      display: grid;
-      gap: 12px;
+    .search-input:focus {
+      border-color: var(--accent);
+      background: #fff;
     }
 
-    .project-item {
-      padding: 16px 18px;
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .video-item {
+      padding: 13px 15px;
       border-radius: 14px;
       background: #faf9f6;
       border: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .project-item strong {
-      display: block;
-      font-size: 15.5px;
-      color: var(--text);
-      margin-bottom: 2px;
+    .video-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
-    .project-item span {
+    .video-title {
       font-size: 14px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
     }
 
-    .badge {
+    .video-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .video-tag {
       flex-shrink: 0;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 4px 9px;
       border-radius: 999px;
+    }
+
+    .tag-childhood {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .tag-dharma {
       background: var(--accent-soft);
       color: var(--accent);
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 14.5px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .about-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+    }
+
+    .about-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .about-box span {
+      font-size: 13.5px;
+      color: var(--muted);
     }
 
     .quote {
@@ -211,10 +382,10 @@
       color: var(--muted);
       font-style: italic;
       font-size: 15px;
-      padding: 8px 16px 0;
+      padding: 6px 16px 0;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 780px) {
       .hero {
         flex-direction: column;
         text-align: center;
@@ -225,13 +396,11 @@
         justify-content: center;
       }
 
-      .grid {
+      .stats,
+      .grid,
+      .about-grid,
+      .video-list {
         grid-template-columns: 1fr;
-      }
-
-      .project-item {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
   </style>
@@ -242,63 +411,102 @@
       <div class="avatar" aria-label="Nguyễn Hồ Hùng">HH</div>
       <div class="hero-content">
         <h1>Nguyễn Hồ Hùng</h1>
-        <p class="tagline">Chân – Thiện – Mỹ · Kaizen · Ứng dụng AI thực tiễn</p>
+        <p class="tagline">Chân – Thiện – Mỹ · GMP &amp; Kaizen · Kho Lưu Trữ Video</p>
         <p class="bio">
-          Chào mừng bạn ghé thăm trang cá nhân của mình trên GitHub. Nơi lưu giữ các bài giảng tương tác,
-          công cụ hỗ trợ công việc và những câu chuyện bình an trong cuộc sống.
+          Trang cá nhân và thư viện video trực tuyến của <strong>HungNguyenHo</strong> — nơi lưu giữ
+          những câu chuyện Ký Ức Tuổi Thơ mộc mạc, thông điệp Phật Pháp / Tâm An và các sản phẩm ứng dụng AI.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://www.facebook.com/hung.nguyenho.5" target="_blank" rel="noopener noreferrer">
-            Kết nối Facebook
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/HungNguyenHo" target="_blank" rel="noopener noreferrer">
-            Xem GitHub
-          </a>
+          <a class="btn btn-primary" href="#kho-video">Xem kho video</a>
+          <a class="btn btn-secondary" href="https://www.facebook.com/hung.nguyenho.5" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="btn btn-secondary" href="https://github.com/HungNguyenHo" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </header>
 
-    <section class="grid" aria-label="Lĩnh vực chính">
+    <section class="stats" aria-label="Thống kê kho video">
+      <div class="stat-card">
+        <div class="stat-num">29</div>
+        <div class="stat-label">Video Ký ức tuổi thơ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">29</div>
+        <div class="stat-label">Video Phim Phật Pháp</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Thư mục lưu trữ Google Drive</div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Kho lưu trữ Google Drive">
       <article class="card">
-        <span class="card-icon">⚙️</span>
-        <h2>GMP &amp; Kaizen</h2>
-        <p>Tối ưu quy trình sản xuất dược phẩm, chuẩn hóa tài liệu và cải tiến liên tục mỗi ngày.</p>
+        <div class="card-top">
+          <span class="card-icon">🪁</span>
+          <span class="badge badge-warm">Công khai · 29 video</span>
+        </div>
+        <h2>Ký ức tuổi thơ</h2>
+        <p>Trọn bộ các tập truyện ngắn gợi nhớ quê nhà, gia đình, tuổi thơ hồn nhiên và ấm áp (Tập 01 – Tập 29).</p>
+        <a class="card-link" href="https://drive.google.com/drive/folders/1j8SnLZ9k_IJ2yaikc9XFryd5WHuRQfPN" target="_blank" rel="noopener noreferrer">
+          Mở thư mục Drive →
+        </a>
       </article>
+
       <article class="card">
-        <span class="card-icon">🤖</span>
-        <h2>AI &amp; Bài giảng HTML</h2>
-        <p>Ứng dụng công nghệ AI để xây dựng bài giảng trực quan, công cụ tự động và tiết kiệm thời gian.</p>
+        <div class="card-top">
+          <span class="card-icon">🪷</span>
+          <span class="badge">Công khai · 29 video</span>
+        </div>
+        <h2>PHIM PHẬT PHÁP</h2>
+        <p>Những video lắng đọng giúp buông nhẹ lo âu, nuôi dưỡng lòng biết ơn và sống an yên mỗi ngày.</p>
+        <a class="card-link" href="https://drive.google.com/drive/folders/1ENUo57dxdy00DQN4KORqBbq-HoMXdmkJ" target="_blank" rel="noopener noreferrer">
+          Mở thư mục Drive →
+        </a>
       </article>
+
       <article class="card">
-        <span class="card-icon">🌿</span>
-        <h2>Ký Ức &amp; Tâm An</h2>
-        <p>Chia sẻ video ngắn, lời nhắc bình an về gia đình, ký ức tuổi thơ và lối sống tỉnh thức.</p>
+        <div class="card-top">
+          <span class="card-icon">📁</span>
+          <span class="badge badge-warm">Cần quyền xem</span>
+        </div>
+        <h2>Kho lưu trữ thứ 3</h2>
+        <p>Thư mục Google Drive hiện đang đặt chế độ riêng tư. Mở chia sẻ công khai để hiển thị danh sách video tại đây.</p>
+        <a class="card-link" href="https://drive.google.com/drive/folders/1aoWerbiAdJhHP3FpYJaXNoaJCkDmXkmZ" target="_blank" rel="noopener noreferrer">
+          Mở thư mục Drive →
+        </a>
       </article>
     </section>
 
+    <section class="section" id="kho-video">
+      <div class="section-header">
+        <h2>Danh mục video (58 video)</h2>
+        <span id="resultCount" style="font-size: 13.5px; color: var(--muted);">Hiển thị 58 video</span>
+      </div>
+
+      <div class="controls">
+        <button class="tab-btn active" type="button" data-filter="all">Tất cả (58)</button>
+        <button class="tab-btn" type="button" data-filter="childhood">Ký ức tuổi thơ (29)</button>
+        <button class="tab-btn" type="button" data-filter="dharma">Phim Phật Pháp (29)</button>
+        <input id="searchInput" class="search-input" type="search" placeholder="Tìm tên video (ví dụ: đèn dầu, hoa sen, ngoại)..." />
+      </div>
+
+      <div class="video-list" id="videoList"></div>
+    </section>
+
     <section class="section">
-      <h2>Điểm nhấn &amp; Dự án</h2>
-      <div class="project-list">
-        <div class="project-item">
-          <div>
-            <strong>Chuỗi nội dung Ký Ức Tuổi Thơ</strong>
-            <span>Lưu giữ những khoảnh khắc mộc mạc, gần gũi và ấm áp trên Facebook Reels.</span>
-          </div>
-          <span class="badge">Nội dung số</span>
+      <h2 style="font-size: 20px; margin-bottom: 14px;">Lĩnh vực &amp; Công việc</h2>
+      <div class="about-grid">
+        <div class="about-box">
+          <strong>GMP &amp; Kaizen</strong>
+          <span>Sản xuất dược phẩm, chuẩn hóa tài liệu và cải tiến quy trình thực tiễn mỗi ngày.</span>
         </div>
-        <div class="project-item">
-          <div>
-            <strong>Chuỗi nội dung Phật Pháp / Tâm An</strong>
-            <span>Những thông điệp ngắn gọn giúp lắng lòng, buông nhẹ lo âu và sống an yên.</span>
-          </div>
-          <span class="badge">Chia sẻ</span>
+        <div class="about-box">
+          <strong>AI &amp; Bài giảng HTML</strong>
+          <span>Ứng dụng AI để tạo bài giảng tương tác, công cụ hỗ trợ học tập và làm việc nhanh hơn.</span>
         </div>
-        <div class="project-item">
-          <div>
-            <strong>Thư viện bài giảng &amp; Công cụ HTML</strong>
-            <span>Các sản phẩm học tập tương tác và tiện ích nhỏ đang được cập nhật lên GitHub.</span>
-          </div>
-          <span class="badge">Sắp ra mắt</span>
+        <div class="about-box">
+          <strong>Sáng tạo nội dung</strong>
+          <span>Chia sẻ đều đặn trên Facebook Reels về Ký Ức Tuổi Thơ và Phật Pháp / Tâm An.</span>
         </div>
       </div>
     </section>
@@ -307,5 +515,122 @@
       “Học hỏi mỗi ngày, sống chậm lại một chút, làm tốt hơn ngày hôm qua.”
     </p>
   </main>
+
+  <script>
+    const DRIVE_CHILDHOOD = "https://drive.google.com/drive/folders/1j8SnLZ9k_IJ2yaikc9XFryd5WHuRQfPN";
+    const DRIVE_DHARMA = "https://drive.google.com/drive/folders/1ENUo57dxdy00DQN4KORqBbq-HoMXdmkJ";
+
+    const videos = [
+      // Ký ức tuổi thơ (29)
+      { title: "Tiếng gọi lúc chạng vạng", ep: "Tập 01", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Mắt nhắm rồi, chân vẫn muốn đi", ep: "Tập 02", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Trái chưa rụng, dép đã ở trên cây", ep: "Tập 03", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Tiệm nhỏ dưới gốc mận", ep: "Tập 04", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Thuyền mệt rồi", ep: "Tập 05", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Chuyến về ngoại dài bằng một giấc ngủ", ep: "Tập 06", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Con diều mắc trên ngọn tre", ep: "Tập 07", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Bữa cơm dưới ngọn đèn dầu", ep: "Tập 08", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Chiếc áo mưa hai đứa", ep: "Tập 09", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Hai đứa, một cây cà rem", ep: "Tập 10", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Nét mực đầu tiên", ep: "Tập 12", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Bó hoa tới lớp", ep: "Tập 13", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Bữa cơm dưới ngọn đèn dầu", ep: "Tập 14", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Chiếc dép trôi theo mưa", ep: "Tập 15", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Tối đó, cả xóm đi coi ké", ep: "Tập 16", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Coi ké qua khe vách", ep: "Tập 18", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Đang tắm mưa, cả xóm đi tìm vịt", ep: "Tập 19", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Bí mật dưới trái ổi", ep: "Tập 20", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Cái chuông xe đạp của ba", ep: "Tập 21", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Lần đầu đi chợ với ngoại", ep: "Tập 22", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Con trâu biết đường về", ep: "Tập 23", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Thư gửi ngoại ngay sau lưng", ep: "Tập 24", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Đòn bánh tét biết tự khai", ep: "Tập 25", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Ngôi sao biết cúi chào", ep: "Tập 26", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Ông già Tuyết mượn dép má", ep: "Tập 27", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Thiệp Noel trong vành nón bác Bảy", ep: "Tập 28", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Thiệp Noel trong vành nón bác Bảy (Bản sửa chữ ký)", ep: "Tập 28", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Chiếc áo len đỏ chia hai", ep: "Tập 29", cat: "childhood", url: DRIVE_CHILDHOOD },
+      { title: "Chiếc áo len đỏ chia hai (Bản chữ ký không dấu)", ep: "Tập 29", cat: "childhood", url: DRIVE_CHILDHOOD },
+
+      // PHIM PHẬT PHÁP (29)
+      { title: "Bớt giữ chuyện buồn (Làm lại)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Bữa cơm này có bao nhiêu người góp mặt", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Buông một chuyện trước khi ngủ", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Cảm ơn người đã dạy mình một điều", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Chậm lại một chút (Bản dài)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Có khi chỉ cần được nghe (Góc nhìn khác)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Có những lời hỏi thăm khiến người ta khó trả lời", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Đằng sau câu nói khó nghe", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Đến khi mình cũng cần được chờ", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Điều mình để lại sau một cuộc gặp", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Đừng để lòng biết ơn nằm im", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Đừng mang chuyện buồn đi ngủ", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Đừng quá nặng lời với mình (Hoa sen, nhạc mới)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Khi người khác vui, lòng mình có rộng thêm không", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Làm điều tốt rồi lòng vẫn chờ", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Làm một việc cho trọn", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Lòng tốt có cần một lời đáp", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Mình cũng đang đi tới", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Mình đang sống hay đang đợi", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Một lời cảm ơn chưa nói", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Một việc nhỏ không ai biết tên", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Người ít lên tiếng cũng cần được nhìn thấy", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Nhìn thêm một chút trước khi trách (Chim bay)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Nói ít lại một câu", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Nói nhẹ nhưng nói cho rõ", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Quý điều đang có", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Tĩnh tâm (Mẫu 9)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Tổng hợp Phật Pháp (8 video)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA },
+      { title: "Về nhà để việc ở cửa (Hoa sen)", ep: "Phim Phật Pháp", cat: "dharma", url: DRIVE_DHARMA }
+    ];
+
+    let activeFilter = "all";
+    const videoListEl = document.getElementById("videoList");
+    const resultCountEl = document.getElementById("resultCount");
+    const searchInputEl = document.getElementById("searchInput");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    function render() {
+      const q = searchInputEl.value.trim().toLowerCase();
+      const filtered = videos.filter((v) => {
+        const matchCat = activeFilter === "all" || v.cat === activeFilter;
+        const matchText = !q || v.title.toLowerCase().includes(q) || v.ep.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      resultCountEl.textContent = `Hiển thị ${filtered.length} video`;
+
+      if (filtered.length === 0) {
+        videoListEl.innerHTML = `<div class="empty-msg">Không tìm thấy video phù hợp.</div>`;
+        return;
+      }
+
+      videoListEl.innerHTML = filtered.map((v) => {
+        const tagClass = v.cat === "childhood" ? "tag-childhood" : "tag-dharma";
+        const tagText = v.cat === "childhood" ? v.ep : "Phật Pháp";
+        return `
+          <a class="video-item" href="${v.url}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="video-title">${v.title}</div>
+              <div class="video-meta">Mở trên Google Drive ↗</div>
+            </div>
+            <span class="video-tag ${tagClass}">${tagText}</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchInputEl.addEventListener("input", render);
+    render();
+  </script>
 </body>
 </html>
